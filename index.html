@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERA & CO — Luxury Gifting & Fine Jewelry</title>
+<meta name="description" content="VERA & CO — Curated luxury jewelry and gift hampers. Necklaces, earrings, bracelets, rings, personalized gifts and more, crafted for life's finest moments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="navbar">
+  <div class="container nav-inner">
+    <a href="#/" class="logo">VERA <span>&</span> CO</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#/" data-route="home">Home</a>
+      <a href="#/shop" data-route="shop">Shop</a>
+      <a href="#/about" data-route="about">About Us</a>
+      <a href="#/contact" data-route="contact">Contact Us</a>
+    </nav>
+    <div class="nav-icons">
+      <button class="icon-btn" onclick="openSearch()" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <a class="icon-btn" href="#/wishlist" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z"/></svg>
+        <span class="badge" id="wishBadge">0</span>
+      </a>
+      <a class="icon-btn" href="#/cart" onclick="event.preventDefault(); openCart();" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="badge" id="cartBadge">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="app"></div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo">VERA & CO</div>
+        <p>Luxury jewelry and gifting, curated for the moments that matter most. Every piece tells a story of elegance, crafted with love.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M9 21l3-11M12 10a2.5 2.5 0 1 1 2.5 2.5"/></svg></a>
+          <a href="https://wa.me/919999999999" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul id="footerShopLinks"></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#/about">About Us</a></li>
+          <li><a href="#/contact">Contact Us</a></li>
+          <li><a href="#/wishlist">Wishlist</a></li>
+          <li><a href="#/shop">Shop All</a></li>
+          <li><a href="#/shop">Track Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay In Touch</h4>
+        <p style="font-size:13.5px;color:#d6b7ae;margin-bottom:14px;">Subscribe for early access to new collections & offers.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Thank you for subscribing!'); this.reset();">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <div>© 2026 VERA & CO. All rights reserved.</div>
+      <div>Designed with love for timeless elegance.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Drawer -->
+<div class="side-drawer" id="cartDrawer">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="modal-close" style="position:static" onclick="closeCart()">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+
+<!-- Quick View Modal -->
+<div class="quickview-modal" id="quickviewModal">
+  <button class="modal-close" onclick="closeQuickview()">✕</button>
+  <div class="qv-body" id="qvBody"></div>
+</div>
+
+<!-- Search Overlay -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" onclick="closeSearch()">✕</button>
+  <div class="search-box-big">
+    <input type="text" id="searchInput" placeholder="Search necklaces, hampers, gifts..." oninput="doSearch(this.value)">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="overlay-bg" id="overlayBg" onclick="closeAllOverlays()"></div>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
